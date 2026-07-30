@@ -211,7 +211,10 @@ function scan(path, raw) {
     if (h.size === 0 || (h.size === 1 && [...h][0].length < 6)) continue;
     const n = new Set((lines[j].toLowerCase().match(/[a-z]{4,}/g) ?? []));
     const shared = [...h].filter((w) => n.has(w)).length;
-    if (shared / h.size >= 0.6) {
+    // A restatement is short because it has nothing to add. "Badges are flat, compact
+    // and monospace" repeats the heading word but defines the term, so it stays.
+    const brief = lines[j].trim().split(/\s+/).length <= 10;
+    if (shared / h.size >= 0.6 && brief) {
       add(j + 1, 'heading-restated', 'line restates the heading above it', 'Delete it and start with the content.', head);
     }
   }
