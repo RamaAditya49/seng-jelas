@@ -1,0 +1,16 @@
+{
+  "name": "seng-jelas",
+  "version": "0.1.0",
+  "description": "Report the shapes that make writing read as slop. Judges the text, never the author.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": { "seng-jelas": "bin/seng-jelas.mjs" },
+  "files": ["bin", "references", "SKILL.md"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node test/self-check.mjs",
+    "check": "node bin/seng-jelas.mjs README.md SKILL.md references/"
+  },
+  "keywords": ["ai-slop", "writing", "editing", "prose", "linter", "skill", "docs"],
+  "repository": { "type": "git", "url": "https://github.com/RamaAditya49/seng-jelas.git" }
+}
